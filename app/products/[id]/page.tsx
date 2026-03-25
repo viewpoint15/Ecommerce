@@ -1,4 +1,4 @@
-// app/products/[id]/page.tsx
+
 "use client";
 import Image from "next/image";
 import { PRODUCTS } from "@/lib/data";
@@ -10,19 +10,19 @@ import { useState } from "react";
 export default function ProductDetailPage() {
   const { id } = useParams();
   const { addItem } = useCart();
-  const [quantity, setQuantity] = useState(0);  // 👈 starts at 0
+  const [quantity, setQuantity] = useState(0); 
   const [added, setAdded] = useState(false);
 
   const product = PRODUCTS.find((p) => p.id === id);
   if (!product) return <p className="text-center py-20 text-gray-400">Product not found.</p>;
 
   const handleAddToCart = () => {
-    if (quantity === 0) return;   // 👈 block if qty is 0
+    if (quantity === 0) return;  
     addItem(product, quantity);
     setAdded(true);
     setTimeout(() => {
       setAdded(false);
-      setQuantity(0);             // 👈 reset after adding
+      setQuantity(0);           
     }, 1500);
   };
 
@@ -42,6 +42,7 @@ export default function ProductDetailPage() {
 
       <h1 className="text-3xl font-bold">{product.name}</h1>
       <p className="text-gray-500 mt-3">{product.desc}</p>
+      <p className="text-gray-250 mt-2">{product.details}</p>
       <p className="text-2xl font-semibold mt-4">Rs {product.price}</p>
 
       {/* Quantity selector */}
